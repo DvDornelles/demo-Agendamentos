@@ -1,0 +1,42 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM php:8.4-cli
+        RUN apt-get update && apt-get install -y default-mysql-client \
+            && docker-php-ext-install pdo pdo_mysql \
+            && rm -rf /var/lib/apt/lists/*
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "
+        php artisan migrate --force &&
+        php artisan serve --host=0.0.0.0 --port=8000
+      "
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: agendamentos
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: secret
+      MYSQL_USER: laravel
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_data:
