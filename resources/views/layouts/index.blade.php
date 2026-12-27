@@ -4,25 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Dornelles\'s Barber')</title>
-    <link rel="stylesheet" href="{{ asset('user.css') }}">
+    <link rel="stylesheet" href="{{ asset('user-layout.css') }}">
 </head>
 <body>
-    <header class="topbar">
-        <div class="container flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3 shrink-0">
-                <img src="#" alt="Logo" width="48" height="48" class="shrink-0">
-                <h1 class="h2 m-0 nowrap">Dornelles's Barber</h1>
+    <header>
+        <div id="hcontainer">
+            <div id="hleft">
+                <img id="logo">
+                <h1>Dornelles's Barber</h1>
             </div>
 
-            <div class="flex items-center gap-4 flex-wrap">
-                <a class="text-muted nowrap" href="#"># Local</a>
-                <a class="text-muted nowrap" href="#"># Contato</a>
+            <div id="hright" class="desktop">
+                <a class="hbtn" href="{{ route('home') }}">Local</a>
+                <a class="hbtn" href="{{ route('home') }}">Contato</a>
             </div>
         </div>
     </header>
-
+    
     <main>
-        @yield('content')
+        <nav>
+            <a href="{{ route('home') }}" class="btn-hamb">Início</a>
+            <a href="{{ route('home') }}" class="btn-hamb">Agendamentos</a>
+            <a href="{{ route('home') }}" class="btn-hamb">Meu perfil</a>
+        </nav>
+        <div>
+            @yield('content')
+        </div>
     </main>
 </body>
 </html>
