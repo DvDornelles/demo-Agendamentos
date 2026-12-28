@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Dornelles\'s Barber')</title>
     <link rel="stylesheet" href="{{ asset('user-layout.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+
 </head>
 <body>
     <header>
@@ -22,12 +27,12 @@
     </header>
     
     <main>
-        <nav>
+        <nav class="desktop">
             <a href="{{ route('home') }}" class="btn-hamb">Início</a>
             <a href="{{ route('home') }}" class="btn-hamb">Agendamentos</a>
             <a href="{{ route('home') }}" class="btn-hamb">Meu perfil</a>
         </nav>
-        <div>
+        <div id="main-container">
             @yield('content')
         </div>
     </main>

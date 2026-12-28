@@ -19,7 +19,32 @@ $cuts = [
 ];
 
 $userAppointments = [
-    [
+    [   
+        'status'=>'Marcado',
+        'service'=>'Corte e acabamento',
+        'date'=>'03/01/2027',
+        'time'=>'18:00',
+    ],
+    [   
+        'status'=>'Marcado',
+        'service'=>'Corte e acabamento',
+        'date'=>'03/01/2027',
+        'time'=>'18:00',
+    ],
+    [   
+        'status'=>'Marcado',
+        'service'=>'Corte e acabamento',
+        'date'=>'03/01/2027',
+        'time'=>'18:00',
+    ],
+    [   
+        'status'=>'Marcado',
+        'service'=>'Corte e acabamento',
+        'date'=>'03/01/2027',
+        'time'=>'18:00',
+    ],
+    [   
+        'status'=>'Marcado',
         'service'=>'Corte e acabamento',
         'date'=>'03/01/2027',
         'time'=>'18:00',
@@ -36,17 +61,20 @@ $userAppointments = [
         <legend><h3>Melhores cortes</h3></legend>
         <search>
             <form action="/search" method="get">
-                <label>Pesquisar cortes</label>
                 <input type="search" name="q" placeholder="Digite o que procura...">
                 <button type="submit">Buscar</button>
             </form>
         </search>
+        <ul>
         @foreach ($cuts as $cut)    
-            <div class="cut">
-                <img> 
-                <h4 class="cut-name">{{ $cut['name'] }}</h4>
-            </div>
+            <li class="cut">
+                <fieldset>
+                    <img> 
+                    <legend class="cut-name">{{ $cut['name'] }}</legend>
+                </fieldset>
+            </li>
         @endforeach
+        </ul>
     </fieldset>
 
     <fieldset>
@@ -64,13 +92,17 @@ $userAppointments = [
             }
         @endphp
         <span>{{ $appointmentsMessage }}</span>
+        <ul>
         @foreach ($userAppointments as $userAppointment)
-            <div>
-                <h4>{{ $userAppointment['service'] }}</h4>
-                <time datetime="{{ $userAppointment['date'] }}">{{ $userAppointment['date'] }}</time>
-                <time datetime="{{ $userAppointment['time'] }}">{{ $userAppointment['time'] }}</time>
-            </div>
+            <li>
+                <fieldset>
+                    <legend>{{ $userAppointment['status'] }}</legend>
+                    <h4>{{ $userAppointment['service'] }}</h4>
+                    <time datetime="{{ $userAppointment['date'] }}">{{ $userAppointment['date'] }}</time>
+                    <time datetime="{{ $userAppointment['time'] }}">{{ $userAppointment['time'] }}</time>
+                </fieldset>
+            </li>
         @endforeach
-        
+        </ul>
     </fieldset>
 @endsection
