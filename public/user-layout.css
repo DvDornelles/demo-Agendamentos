@@ -63,8 +63,8 @@ header{
 
 /*hamburguer*/
 #hamburguer{
-  position:fixed;
-  top: 100px; left: 0;
+  position:absolute;
+  top: 100px; left: 0; bottom: -100px;
 
   z-index: 9998;
   background-color: var(--sec-layout);
@@ -73,7 +73,7 @@ header{
   flex-direction: column;
   padding: 5px 0 0 0;
 
-  height: calc(100vh - 100px); width: 130px;
+  height: auto; width: 130px;
 }
 .btn-hamb{
   width: 110%; height: 35px;
