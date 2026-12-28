@@ -26,15 +26,21 @@
         </div>
     </header>
     
-    <main>
-        <nav class="desktop">
+    <main id="main">
+        <div id="main-container">
+            @yield('content')
+        </div>
+        <nav class="desktop" id="hamburguer">
             <a href="{{ route('home') }}" class="btn-hamb">Início</a>
             <a href="{{ route('home') }}" class="btn-hamb">Agendamentos</a>
             <a href="{{ route('home') }}" class="btn-hamb">Meu perfil</a>
         </nav>
-        <div id="main-container">
-            @yield('content')
-        </div>
+        <button id="toggle-hamburguer" class="mobile" onclick="toggleHamburguer()">></button>
     </main>
+    <script>
+        function toggleHamburguer() {
+            document.getElementById('hamburguer').classList.toggle('desktop');
+        }
+    </script>
 </body>
 </html>
