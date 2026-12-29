@@ -105,4 +105,6 @@ $userAppointments = [
         @endforeach
         </ul>
     </fieldset>
+
+    <button>Novo Agendamento</button>
 @endsection
