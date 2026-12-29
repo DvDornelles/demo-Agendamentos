@@ -73,7 +73,7 @@ header{
   flex-direction: column;
   padding: 5px 0 0 0;
 
-  height: auto; width: 130px;
+  height: auto; width: 145px;
 }
 .btn-hamb{
   width: 110%; height: 35px;
@@ -196,7 +196,7 @@ span{
   #hamburguer.desktop { display: flex; }
 
   #main-container{
-    padding: 40px 40px 0 170px;
+    padding: 40px 40px 0 185px;
   }
 
   /*layout*/
