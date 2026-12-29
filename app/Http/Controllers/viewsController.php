@@ -2,9 +2,17 @@
 
 namespace App\Http\Controllers;
 
-class viewsController extends Controller
+use App\Models\Appointment;
+
+class ViewsController extends Controller
 {
     public function home(){
-        return view('home');
+        $appointments = Appointment::with(['client', 'barber'])
+            ->where('starts_at', '>=', now())
+            ->orderBy('starts_at', 'asc')
+            ->get();
+
+
+        return view('home', compact('appointments'));
     }
 }

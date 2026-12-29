@@ -17,39 +17,6 @@ $cuts = [
         'name'=>'Moicano'
     ],
 ];
-
-$userAppointments = [
-    [   
-        'status'=>'Marcado',
-        'service'=>'Corte e acabamento',
-        'date'=>'03/01/2027',
-        'time'=>'18:00',
-    ],
-    [   
-        'status'=>'Cancelado',
-        'service'=>'Luzes',
-        'date'=>'07/03/2027',
-        'time'=>'14:30',
-    ],
-    [   
-        'status'=>'Marcado',
-        'service'=>'Corte e acabamento',
-        'date'=>'03/01/2027',
-        'time'=>'18:00',
-    ],
-    [   
-        'status'=>'Marcado',
-        'service'=>'Corte e acabamento',
-        'date'=>'03/01/2027',
-        'time'=>'18:00',
-    ],
-    [   
-        'status'=>'Marcado',
-        'service'=>'Corte e acabamento',
-        'date'=>'03/01/2027',
-        'time'=>'18:00',
-    ],
-];
 @endphp
 
 @section('content')
@@ -80,7 +47,7 @@ $userAppointments = [
     <fieldset>
         <legend><h3>Seus horários</h3></legend>
         @php
-            $total = count($userAppointments);
+            $total = count($appointments);
             if($total){
                 if ($total == 1 ) {
                     $appointmentsMessage = "Você tem $total horário marcado";
@@ -93,12 +60,13 @@ $userAppointments = [
         @endphp
         <span>{{ $appointmentsMessage }}</span>
         <ul>
-        @foreach ($userAppointments as $userAppointment)
+        @foreach ($appointments as $appointment)
             <li>
                 <fieldset>
-                    <legend>{{ $userAppointment['status'] }}</legend>
-                    <h4>{{ $userAppointment['service'] }}</h4>
-                    <p>{{ $userAppointment['date'] }} - {{ $userAppointment['time'] }}</p>
+                    <legend>{{ $appointment->status }}</legend>
+                    <h4>{{ $appointment->service }}</h4>
+                    <p>{{ $appointment->starts_at->format('d/m/Y \à\s H:i')}}</p>
+                    <p>{{ $appointment->barber->name }}</p>
                 </fieldset>
             </li>
         @endforeach
