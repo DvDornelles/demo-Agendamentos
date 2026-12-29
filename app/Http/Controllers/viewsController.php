@@ -12,7 +12,6 @@ class ViewsController extends Controller
             ->orderBy('starts_at', 'asc')
             ->get();
 
-
         return view('home', compact('appointments'));
     }
 }

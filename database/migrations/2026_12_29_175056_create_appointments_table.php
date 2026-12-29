@@ -23,7 +23,7 @@ return new class extends Migration
             $table->foreignId('client_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('barber_id')->constrained('users')->cascadeOnDelete();
 
-            $table->foreignId('cut_id')->constrained('cuts')->nullOnDelete();
+            $table->foreignId('cut_id')->nullable()->constrained('cuts')->nullOnDelete();
 
             $table->timestamps();
         });
