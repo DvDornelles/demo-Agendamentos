@@ -26,10 +26,10 @@ $userAppointments = [
         'time'=>'18:00',
     ],
     [   
-        'status'=>'Marcado',
-        'service'=>'Corte e acabamento',
-        'date'=>'03/01/2027',
-        'time'=>'18:00',
+        'status'=>'Cancelado',
+        'service'=>'Luzes',
+        'date'=>'07/03/2027',
+        'time'=>'14:30',
     ],
     [   
         'status'=>'Marcado',
@@ -98,8 +98,7 @@ $userAppointments = [
                 <fieldset>
                     <legend>{{ $userAppointment['status'] }}</legend>
                     <h4>{{ $userAppointment['service'] }}</h4>
-                    <time datetime="{{ $userAppointment['date'] }}">{{ $userAppointment['date'] }}</time>
-                    <time datetime="{{ $userAppointment['time'] }}">{{ $userAppointment['time'] }}</time>
+                    <p>{{ $userAppointment['date'] }} - {{ $userAppointment['time'] }}</p>
                 </fieldset>
             </li>
         @endforeach
